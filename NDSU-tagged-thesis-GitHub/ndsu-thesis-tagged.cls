@@ -35,7 +35,7 @@
 %  Use the following Metadata commands (above documentclass) for generating tagged PDF
 %---------------------------------------------------------------------------------------------------------
 %
-%%******************* Metadata for PDF tagging *** [Updated: 18-11-2026] *******************
+%%******************* Metadata for PDF tagging *** [Updated: 26-11-2026] *******************
 %\DocumentMetadata{
 % lang=en-US,
 % tagging=on,
@@ -50,6 +50,7 @@
 %
 %---------------------------------------------------------------------------------------------------------
 %  Update history
+%  Last updated: 2026-11-26;  Bookmarks for appendix items (period added) + text folding + new cref appendix shortcuts 
 %  Last updated: 2026-11-18;  More tikzlibrary and shortcuts added. Metadata updated
 %  Last updated: 2026-09-09;  SI  units mode=math was set default when needed text used
 %  Last updated: 2026-06-16;  Checks for LuaLaTeX engine and issues a warning if not used
@@ -151,7 +152,13 @@ Please change your compiler engine and run again! ^^J%
 
 %\RequirePackage{amsthm}
 \RequirePackage{fontspec}% LuaTeX - all OTT fonts are now available trhough \setmainfont{...} [...]
+\defaultfontfeatures{Ligatures={NoCommon, NoRequired, NoContextual}}
+\setmainfont{Latin Modern Roman} % Or your chosen font (e.g., Times New Roman, Libertinus Serif)
+\setsansfont{Latin Modern Sans}
 \RequirePackage{amsfonts}
+\RequirePackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *} % Breaks fi, fl, ff, ffi, ffl ligatures
+
 %\RequirePackage{amssymb}
 %\RequirePackage{chemformula} % chemicals easy typesetting
 \RequirePackage[version=4]{mhchem} % Tagged Compatible chemistry package
@@ -160,6 +167,7 @@ Please change your compiler engine and run again! ^^J%
 \RequirePackage{titlesec}
 \RequirePackage{indentfirst}
 \RequirePackage[titles]{tocloft}
+
 % -----------------------------------------------------------------------
 % Patch developed with assistance from Claude AI (Anthropic, 2026).
 % Resolves tocloft + hyperref + DocumentMetadata hyperlinking incompatibility.
@@ -458,13 +466,16 @@ Please change your compiler engine and run again! ^^J%
 \RequirePackage{bookmark}
 \RequirePackage[nameinlink]{cleveref} %capitalise, noabbrev 
 
+
 % To include scheme float to the cleveref
 \crefname{scheme}{sch.}{schs.}
 \Crefname{scheme}{Scheme}{Schemes}
 \crefname{listing}{lst.}{lsts.}
 \Crefname{listing}{Listing}{Listings}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
 
-% Url better breaking + defining characters (alphabets and others) to break 
+% URL better breaking + defining characters (alphabets and others) to break 
 \Urlmuskip=0mu plus 1mu\relax
 
 \def\UrlBreaks{\do\.\do\@\do\\\do\/\do\!\do\_\do\|\do\;\do\>\do\]%
@@ -496,7 +507,7 @@ Please change your compiler engine and run again! ^^J%
 %\captionsetup[listing]{labelfont={normalsize,bf},position=top,skip=0.75\baselineskip,singlelinecheck=false} 
 
 
-\setlist{nosep, leftmargin=0.5in} % enumerate setup (no extra line spacing and let margin at 0.5in like other indent
+\setlist{nosep, leftmargin=0.5in} % enumerate setup (no extra line spacing and left margin at 0.5in like other indent
 \newbool{whole}  % to be used with main and subfiles
 \setbool{whole}{true} % false produces refs individual subfiles - default
 \newbool{biblatexused}  % to be used with main and subfiles
@@ -515,7 +526,7 @@ Please change your compiler engine and run again! ^^J%
 %%pdfdisplaydoctitle=true
 %}
 
-% Spacing between numbers and captions (table and figures) 
+% Spacing between numbers and captions (tables and figures) 
 \setlength{\cfttabnumwidth}{0.5in} % table - tocloft package
 \setlength{\cftfignumwidth}{0.5in} % figure - tocloft package
 \renewcommand{\cftdotsep}{1.7} % dots separation value
@@ -543,7 +554,7 @@ Please change your compiler engine and run again! ^^J%
 \ifthenelse{\equal{\numbertype}{chapternumber}}{\setcounter{secnumdepth}{0}}{
 }}{}
 
-% Justification option for the whole document - default is justified nojustify is ragged-right format. NDSU default is "ragged-right" but allows "justified" format as well
+% Justification option for the whole document - default is justified; nojustify is ragged-right format. NDSU default is "ragged-right" but allows "justified" format as well
 \newcommand{\justifytype}{none}
 \DeclareOption{nojustify}{\renewcommand{\justifytype}{nojustify}}
 \ProcessOptions*\relax 
@@ -1187,13 +1198,42 @@ bgcolor={gray}]
   \@listofsymbols
   % Appendix lists (no bookmarks needed — appear after mainmatter)
 \iftotalappendixtables
-  \clearpage\begin{singlespace}\listofappendixtables\end{singlespace}\fi
+%  \clearpage\begin{singlespace}\listofappendixtables\end{singlespace}\fi
+     \begingroup
+      \renewcommand*{\addvspace}[1]{}%
+      \thesis@listbookmark{LIST OF APPENDIX TABLES}{%
+        \begin{singlespace}\listofappendixtables\end{singlespace}}%
+    \endgroup
+  \fi
+ 
+  
 \iftotalappendixfigures
-  \clearpage\begin{singlespace}\listofappendixfigures\end{singlespace}\fi
+%  \clearpage\begin{singlespace}\listofappendixfigures\end{singlespace}\fi
+     \begingroup
+      \renewcommand*{\addvspace}[1]{}%
+      \thesis@listbookmark{LIST OF APPENDIX FIGURES}{%
+        \begin{singlespace}\listofappendixfigures\end{singlespace}}%
+    \endgroup
+  \fi
+
 \iftotalappendixschemes
-  \clearpage\begin{singlespace}\listofappendixschemes\end{singlespace}\fi
+%  \clearpage\begin{singlespace}\listofappendixschemes\end{singlespace}\fi
+     \begingroup
+      \renewcommand*{\addvspace}[1]{}%
+      \thesis@listbookmark{LIST OF APPENDIX SCHEMES}{%
+        \begin{singlespace}\listofappendixschemes\end{singlespace}}%
+    \endgroup
+  \fi
+
 \iftotalappendixlistings
-  \clearpage\begin{singlespace}\listofappendixlistings\end{singlespace}\fi        
+%  \clearpage\begin{singlespace}\listofappendixlistings\end{singlespace}\fi      
+     \begingroup
+      \renewcommand*{\addvspace}[1]{}%
+      \thesis@listbookmark{LIST OF APPENDIX LISTINGS}{%
+        \begin{singlespace}\listofappendixlistings\end{singlespace}}%
+    \endgroup
+  \fi
+    
   \mainmatter
 }
 
@@ -1690,7 +1730,7 @@ bgcolor={gray}]
 }
 
 % Dummy only appendix figure caption for appendix listings and multipage figures
-\newcommand\myfigapcap[3][-3ex]{%1 optional vert spacing +2 arguments
+\newcommand\myfigapcap[3][-0ex]{%1 optional vert spacing +2 arguments
 \vspace{#1}
 \begin{appendixfigure}[h!]
 \caption{#2}%LOAT entry and caption are same
@@ -1699,7 +1739,7 @@ bgcolor={gray}]
 }
 
 % Dummy only appendix listing caption for listings and multipage figures
-\newcommand\mylisapcap[3][-3ex]{%1 optional verti spacing +2 arguments
+\newcommand\mylisapcap[3][0.3in]{%1 optional verti spacing +2 arguments
 \begin{appendixlisting}[h!]
 \caption{#2}%LOAT entry and caption are same
 \label{#3}
@@ -1708,7 +1748,7 @@ bgcolor={gray}]
 }
 
 % Dummy listing caption for listing
-\newcommand\myliscap[3][-3ex]{%1 optional verti spacing +2 arguments
+\newcommand\myliscap[3][0.3in]{%1 optional verti spacing +2 arguments
 \begin{listing}[h!]
 \caption{#2}%LOAT entry and caption are same
 \label{#3}
@@ -1886,23 +1926,31 @@ bgcolor={gray}]
 \newcommand\dvspace[1]{\,\!\!\vspace{#1}}
 
 % Negative vspace commands
+\newcommand{\vz}{\vspace{-0.0in}}% vspace zero -ve
 \newcommand{\vq}{\vspace{-0.025in}}% vspace quarter -ve
 \newcommand{\vh}{\vspace{-0.05in}}% vspace half -ve
 \newcommand{\vo}{\vspace{-0.1in}}% vspace one-ve
+\newcommand{\voq}{\vspace{-0.125in}}% vspace one quarter -ve
 \newcommand{\voh}{\vspace{-0.15in}}% vspace one half -ve
 \newcommand{\vt}{\vspace{-0.2in}}% vspace two -ve
+\newcommand{\vtq}{\vspace{-0.225in}}% vspace two quarter -ve
 \newcommand{\vth}{\vspace{-0.25in}}% vspace two half -ve
 \newcommand{\vr}{\vspace{-0.3in}}% vspace three  -ve
+\newcommand{\vrq}{\vspace{-0.325in}}% vspace three quarter -ve
 \newcommand{\vrh}{\vspace{-0.35in}}% vspace three half -ve
 
 % Positive vspace commands -  required with tagged PDFs
+\newcommand{\pvz}{\vspace{0.0in}}% vspace zero  +ve
 \newcommand{\pvq}{\vspace{0.025in}}% vspace quarter +ve
 \newcommand{\pvh}{\vspace{0.05in}}% vspace half +ve
 \newcommand{\pvo}{\vspace{0.1in}}% vspace one +ve
+\newcommand{\pvoq}{\vspace{0.125in}}% vspace one quarter +ve
 \newcommand{\pvoh}{\vspace{0.15in}}% vspace one half +ve
 \newcommand{\pvt}{\vspace{0.2in}}% vspace two +ve
+\newcommand{\pvtq}{\vspace{0.225in}}% vspace two quarte +ve
 \newcommand{\pvth}{\vspace{0.25in}}% vspace two half +ve
 \newcommand{\pvr}{\vspace{0.3in}}% vspace three +ve
+\newcommand{\pvrq}{\vspace{0.325in}}% vspace three quarte +ve
 \newcommand{\pvrh}{\vspace{0.35in}}% vspace three half +ve
 
 
@@ -2245,10 +2293,23 @@ bgcolor={gray}]
 %%%%%%%%% New shortcuts   %%%%%%%%%
 %--------------------------------------------------------------------
 
+% Base setup: all lengths set to 0 
+% Space Above and Below the Entire Figure Float
+\setlength{\intextsep}{0in}
+\setlength{\textfloatsep}{0in}
+
+% Space Between the Drawing and the Caption
+\setlength{\abovecaptionskip}{0.0in} % Gap between drawing and caption
+\setlength{\belowcaptionskip}{0.0in}   % Extra gap below caption (inside the float)
+
+
 %%%%%%%%%% FIGURE %%%%%%%%%%%%
 
 % My tag figure: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytfig}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+%\NewDocumentCommand{\mytfig}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+
+%\NewDocumentCommand{\mytfig}{ O{0.00in} m m m  O{0.0in}  m O{0.0in} m m}{
+\NewDocumentCommand{\mytfig}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{figure}[#2]
     \centering 
@@ -2261,7 +2322,7 @@ bgcolor={gray}]
 }
 
 % My tag figure landscape: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytfigls}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytfigls}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{landscape}
 \begin{figure}[#2]
@@ -2276,7 +2337,8 @@ bgcolor={gray}]
 }
 
 % My tag figure appendix: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytfigap}{ O{0.09in} m m m  O{0.025in}  m O{-0.16in} m m}{
+%\NewDocumentCommand{\mytfigap}{ O{0.09in} m m m  O{0.025in}  m O{-0.16in} m m}{
+\NewDocumentCommand{\mytfigap}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{appendixfigure}[#2]
     \centering 
@@ -2289,7 +2351,7 @@ bgcolor={gray}]
 }
 
 % My tag figure appendix: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytfiglsap}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytfiglsap}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{landscape}
 \begin{appendixfigure}[#2]
@@ -2308,7 +2370,7 @@ bgcolor={gray}]
 %%%%%%%%%% SCHEME  %%%%%%%%%%%%
 
 % My tag scheme: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytsch}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytsch}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{scheme}[#2]
     \centering 
@@ -2322,7 +2384,7 @@ bgcolor={gray}]
 
 
 % My tag scheme landscape: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytschls}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytschls}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{landscape}
 \begin{scheme}[#2]
@@ -2337,7 +2399,7 @@ bgcolor={gray}]
 }
 
 % My tag scheme appendix: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytschap}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytschap}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{appendixscheme}[#2]
     \centering 
@@ -2350,7 +2412,7 @@ bgcolor={gray}]
 }
 
 % My tag scheme appendix: [1 before fig] {2 placement} {3 size} {4 file} [5 before caption] {6 caption} [7 after caption] {8 alt} {9 label} 
-\NewDocumentCommand{\mytschlsap}{ O{0.09in} m m m  O{0.025in}  m O{-0.08in} m m}{
+\NewDocumentCommand{\mytschlsap}{ O{0.3in} m m m  O{0.0in}  m O{0.0in} m m}{
 \vspace{#1}
 \begin{landscape}
 \begin{appendixscheme}[#2]
@@ -2365,7 +2427,8 @@ bgcolor={gray}]
 }
 
 % My tag listing caption (Step 1 of 1): [1 before caption] {2 caption} [3 after caption] {4 label} 
-\NewDocumentCommand{\mytliscap}{ O{-0.1in} m O{-0.275in}  m }{
+%\NewDocumentCommand{\mytliscap}{ O{-0.1in} m O{-0.275in}  m }{
+\NewDocumentCommand{\mytliscap}{ O{0.2in} m O{-0.125in}  m }{
 \vspace{#1}
 \begin{listing}[h!]
 \caption{#2}% LOL entry and caption are same
@@ -2375,7 +2438,7 @@ bgcolor={gray}]
 }
 
 % My tag listing caption appendix (Step 1 of 1): [1 before caption] {2 caption} [3 after caption] {4 label} 
-\NewDocumentCommand{\mytliscapap}{ O{-0.1in} m O{-0.275in}  m }{
+\NewDocumentCommand{\mytliscapap}{ O{0.2in} m O{-0.125in}  m }{
 \vspace{#1}
 \begin{appendixlisting}[h!]
 \caption{#2}% LOAL entry and caption are same
@@ -2553,9 +2616,51 @@ bgcolor={gray}]
 \newcommand{\repeatN}[1]{Text {\foreach \n in {1,...,#1}{text }}\ldots\xspace}% filler text
 \newcommand{\repeatTN}[2]{Start {\foreach \n in {1,...,#2}{#1 }}\ldots{end.}\xspace}% filler text
 
+
+% -----------------------------------------------------------------------
+% For adjusting the TOC page margin for prefactory and regular chapter
+\makeatletter
+\newcommand{\settocpnum}[1]{%
+  \addtocontents{toc}{\protect\settowidth{\protect\@tempdima}{#1}%
+    \protect\edef\protect\@pnumwidth{\protect\the\protect\@tempdima}%
+    \protect\addtolength{\protect\@tempdima}{1em}%
+    \protect\edef\protect\@tocrmarg{\protect\the\protect\@tempdima}}%
+}
+\makeatother
+
+% use this in prefatory and restore before regular chapter. Set the max based on thesis pages
+% e.g. \tocpagenumwidthstring{xxviii} and \tocpagenumwidthstring{999} max
+% Adjust the string based on page 
+\newcommand{\tocpagenumwidthstring}[1]{\protect\settocpnum{\textbf{#1}}}
+
+% Setting the TOCs number width and right margin as 0.5in -  as a replacement for the above
+\cftsetpnumwidth{0.5in}
+\cftsetrmarg{0.5in}
+
+
+% -----------------------------------------------------------------------
+\newcommand{\crefaf}[1]{fig.~\ref{#1}\xspace}
+\newcommand{\Crefaf}[1]{Figure~\ref{#1}\xspace}
+\newcommand{\crefat}[1]{table~\ref{#1}\xspace}
+\newcommand{\Crefat}[1]{Table~\ref{#1}\xspace}
+\newcommand{\crefal}[1]{listing~\ref{#1}\xspace}
+\newcommand{\Crefal}[1]{Listing~\ref{#1}\xspace}
+
+% Stopping text from running past the right margin globally - only affects the line in question
+\emergencystretch=3em% 1em is less aggressive forcing
+
+
+% Bookmark with the periods before the text 
+\pdfstringdefDisableCommands{%
+  \def\numberline#1{#1. }%
+}
+
 %-----------------------------------------------------------------------------------------------------
 %%%%%%%%%% Tagging Related Update Commands  %%%%%%%%%%
 %-----------------------------------------------------------------------------------------------------
+
+
+
 
 % Widow and orphan control — set at begin document so they cannot be
 % accidentally overridden by a package loaded after the class.
@@ -2569,7 +2674,6 @@ bgcolor={gray}]
 }
 
 \endinput
-
 
 %---------------------------------------------------
 %------------------END---------------------------

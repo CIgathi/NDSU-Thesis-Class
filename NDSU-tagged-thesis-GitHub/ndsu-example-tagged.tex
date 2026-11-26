@@ -1,8 +1,8 @@
-%******************* Metadata for PDF tagging *** [Updated: 18-11-2026] *******************
+%******************* Metadata for PDF tagging *** [Updated: 26-11-2026] *******************
 \DocumentMetadata{
   tagging=on,
   lang=en-US,
-  tagging-setup={math/setup=mathml-SE,math/alt/use},
+  tagging-setup={math/setup=mathml-SE,math/alt/use,role/new-tag=Title/H1},
   pdfversion=2.0,% modern standard
   pdfstandard=ua-2,% =ua-1 possible downgrade and compatible with older PDF 1.7
   pdfstandard=a-4f% creates compliance with the PDF/A standard
@@ -20,8 +20,8 @@
 %***********************************************
 %******************* START *******************
 %\documentclass[ms-thesis,mathdesign,chpterrefs]{ndsu-thesis-tagged}% MS final, 12 pt
-\documentclass[ms-thesis,mathdesign,chpterrefs,showgrid]{ndsu-thesis-tagged}% MS final, 12 pt, showgrid 
-%\documentclass[ms-thesis,mathdesign,chapterrefs,showgriddm]{ndsu-thesis-tagged}% MS work, chap refs, 12 pt, showgrid darkmode
+%\documentclass[ms-thesis,mathdesign,chpterrefs,showgrid]{ndsu-thesis-tagged}% MS final, 12 pt, showgrid 
+\documentclass[ms-thesis,mathdesign,chapterrefs,showgriddm]{ndsu-thesis-tagged}% MS work, chap refs, 12 pt, showgrid darkmode
 %\documentclass[mathdesign,chapterrefs]{ndsu-thesis-tagged}% MS work, chap refs, 12 pt, showgrid darkmode
 %\documentclass[ms-thesis,mathdesign,showgriddm]{ndsu-thesis-tagged}% MS work, 12 pt
 %\documentclass[showgriddm]{ndsu-thesis-tagged}% PhD final, 12 pt, computer modern
@@ -65,17 +65,18 @@
 
 %******************* Front matter *******************
 \abstract{
-{\color{magenta}
-Dissertation template design and Important instructions for using the template: 
+{\color{red!60!black}
+Dissertation template design and important instructions for using the template: 
 \begin{itemize}
 \item The template has been designed to have some initial instructions, usually in \tcb{blue text} or other colored text, and followed by filler text in black, just shown as a placeholder
+\item Template uses showgriddm (darkmode---easy on the eye) option; default also available
 \item Look for this \start and populate your text after removing the existing text (instructions and filler text)
 \item Better make a copy of the template and work from there
 \item Read the ``\texttt{ndsu-thesis-tagged}'' class documentation to understand the available commands and features, which cannot be covered in this sample template.
 \end{itemize}
 }
-\start\tcb{Students and users may utilize this example as a ``template.'' Make a copy and start working. Most of the code required to write the thesis is employed in this example (*.tex file), and along with the accompanying ``Documentation'' of the ``\texttt{ndsu-thesis-tagged}'' class, all necessary commands, options, and functionalities to generate a dissertation are covered. As this \LaTeX{} class generates tagged PDF, it is ``future-proof'' and supports the creation of ``Accessible Documents.'' The showgrid option, useful for vertical spacing of items (reference: $\approx$3 grids = $\approx$0.3 in), can be removed for the final output. Use LuaTeX for compiling (LuaTeX+Biber+LuaTeX+LuaTeX for docs with bibliography) for better tagging functionality. By the way, the ``\textbf{blue text}'' or other \textcolor{magenta}{colored} text or \hl{highlights} are used to draw attention!}
-\\ \indent \tcm{This is the abstract for my thesis. The word limits: 350 for PhD and 150 for MS.} \\ 
+\start\tcb{Students and users may utilize this example as a ``template.'' Make a copy and start working. Most of the code required to write the thesis is employed in this example (*.tex file), and along with the accompanying ``Documentation'' of the ``\texttt{ndsu-thesis-tagged}'' class, all necessary commands, options, and functionalities to generate a dissertation are covered. As this \LaTeX{} class generates tagged PDF, it is ``future-proof'' and supports the creation of ``Accessible Documents.'' The showgrid option, useful for vertical spacing of items (reference: $\approx$3 grids = $\approx$0.3 in), can be removed for the final output. Use LuaTeX for compiling (LuaTeX+Biber+LuaTeX+LuaTeX for docs with bibliography) for better tagging functionality. By the way, the ``\textbf{blue text}'' or other \textcolor{red!60!black}{colored} text or \hl{highlights} are used to draw attention!}
+\\ \indent \textcolor{red!60!black}{This is the abstract for my thesis. The word limits: 350 for PhD and 150 for MS.} \\ 
 \indent\repText[50]
 }%
 
@@ -188,9 +189,8 @@ Number & Month & Days\\
 
 \tcb{Now the figure (\cref{fig:11}) illustrates an example figure from the \texttt{mwe} package.}
 
-\mytfig[0.5in]{ht!}{0.6}{example-image-duck}{Caption for this example image in this first chapter using the tagged shortcut command \texttt{mytfig} that has optional vertical spacing before and after the figure caption.}{A yellow duck with a golden crown and pizza in the belly on a gray background.}{fig:11}% all default options
+\mytfig{ht!}{0.6}{example-image-duck}{Caption for this example image in this first chapter using the tagged shortcut command \texttt{mytfig} that has optional vertical spacing before and after the figure caption.}{A yellow duck with a golden crown and pizza in the belly on a gray background.}{fig:11}% all default options
 
-\vo% shortcut = \vspace{-0.1in}
 \repText[58]
 
 %------------------------------------------------------
@@ -216,9 +216,9 @@ Regular style chapters will not have abstracts. General information or outline o
 
 %------------------------------------------------------
 \section{Excellent Results}
-This is another section of the thesis (1st level: 2.1. Experimental Results).\Cref{tab:21} presents the results in a tabular form that spans the entire width. Please note the results shown (\cref{tab:21}) are preliminary. \hl{Observe source code for vertical spacing following the table.}
+This is another section of the thesis (1st level: 2.1. Experimental Results).\Cref{tab:21} presents the results in a tabular form that spans the entire width. Please note the results shown (\cref{tab:21}) are preliminary. \hl{Footnote font size should be the same as the font of the table entries.}
 
-\vt% shortcut = \vspace{-0.2in}
+\pvq% positive vspace shortcut
 \begin{table}[ht]
 \centering
 \caption{Table spanning full-width using \texttt{setlength} and
@@ -235,14 +235,13 @@ Number 	& Name of month 	& Days 	& Season\\
 \#5 		& May    			& 31		& Summer\\
 \#6 		& June   			& 30		& Summer\\
 \bottomrule\\[-10pt]
-\multicolumn{4}{@{}p{\textwidth}@{}}{The footnote is created using the multicolumn command spanning all the columns of the table. \tcb{The font size of the footnote should be the same as the table contents.}}
+\multicolumn{4}{@{}p{\textwidth}@{}}{The footnote is created using the multicolumn command spanning all the columns of the table. The font size of the footnote should be the same as the table contents.}
 \end{tabular}
 \end{table}	
 
-\voh
 \tcb{The same \Cref{tab:21} using the automatic \texttt{xltabular} package (\cref{tab:22}). This is a non-floating table that is highly versatile (auto full-width and longtable functionalities).}
 
-\voh
+\vspace{-0.17in}% to adjust the gap between the text and the caption to 0.3in - custom value
 \begingroup% necessary to scope functionalities 
 \singlespacing
 \tagpdfsetup{table/header-rows={1}}% for tagging the header row(s) {1,2}
@@ -255,11 +254,11 @@ Number 	& Name of month 	& Days 	& Season\\
 \#5 		& May    			& 31		& Summer\\
 \#6 		& June   			& 30		& Summer\\
 \bottomrule\\[-10pt]
-\multicolumn{4}{@{}p{\textwidth}@{}}{The footnote is created using the multicolumn command spanning all the columns of the table. \tcb{The font size of the footnote should be the same as the table contents.}}
+\multicolumn{4}{@{}p{\textwidth}@{}}{The footnote is created using the multicolumn command spanning all the columns of the table. The font size of the footnote should be the same as the table contents.}
 \end{xltabular}
 \endgroup
 
-\voh
+\vt% negative vspace shortcut
 \repInText[filler text][55]
 
 %------------------------------------------------------
@@ -268,7 +267,7 @@ This is a subsection of the thesis (1st level: 2.2. Experimental Results). \repT
 
 The \Cref{fig:21} is an example image with a command showing all arguments, including the optional caption placement. The example figure (\cref{fig:21}) is included in the \LaTeX{} class resources. 
 
-\mytfig{ht!}{0.365}{frog}[0pt]{Caption for this example image demonstrating an optional vertical spacing before and after the figure caption.}[-0.2in]{A green frog with a yellow chest that is ready to hop.}{fig:21}% after caption option used
+\mytfig{ht!}{0.365}{frog}[0pt]{Caption for this example image demonstrating an optional vertical spacing before and after the figure caption.}{A green frog with a yellow chest that is ready to hop.}{fig:21}% after caption option used
 
 \repInText[my filler text][26]
 
@@ -326,16 +325,16 @@ Note how variables, abbreviations, and subscripts are coded in \cref{eq:lin}. Re
 \tcb{The shortcut was used to code the scheme (\cref{sch:21}), which is a substitute for the regular way using \texttt{includegraphics} command.}
 \repInText[my dummy text][18]
 
-\mytsch[-0.02in]{ht!}{0.5}{LampFlowchart}[0pt]{Flowchart of controls of light bulb---A scheme---using myschst command.}{A flow diagram showing the steps of troubleshooting a lamp not working.}{sch:21}
+\vo
+\mytsch{ht!}{0.5}{LampFlowchart}{Flowchart of controls of light bulb---A scheme---using myschst command.}{A flow diagram showing the steps of troubleshooting a lamp not working.}{sch:21}
 
-\mytfig[0in]{t!}{0.7}{frog}[0.0in]{Caption for this example image demonstrating vertical spacing around caption.}[-0.05in]{A green frog with a yellow chest that is ready to hop.}{fig:22}
+\mytfig{t!}{0.7}{frog}{Caption for this example image demonstrating vertical spacing around caption.}[0.175in]{A green frog with a yellow chest that is ready to hop.}{fig:22}
 
-\voh
 \repInText[filler text][70] 
 
 \tcb{The (\cref{sch:21,fig:22,sch:22}) are good. And, stated differently, all the \Cref{sch:21,fig:22,sch:22} are good too. Note that \Cref{sch:22} is in landscape mode.}
 
-\mytschls{p}{0.65}{LampFlowchart}[-0.1in]{Landscape scheme---Flowchart of controls of light bulb. Landscape can be applied to tables, figures, and schemes; also, these can be coded in appendices.}{A flow diagram showing the steps of troubleshooting a lamp not working as a landscape page.}{sch:22}
+\mytfigls{p}{1.365}{example-image-16x9}[0.0in]{Landscape figure---from the example images of the \texttt{mwe} package. Landscape can be applied to tables, figures, and schemes; also, these can be coded in appendices.}{An example landscape image from the mwe package showing the frame with 16 by 9 numbers at the center and the text of original size with 320 by 180 bp dimension in parenthesis.}{sch:22}
 
 
 \repText[58]
@@ -344,6 +343,7 @@ Note how variables, abbreviations, and subscripts are coded in \cref{eq:lin}. Re
 \section{Source Code Listing Inside Regular Chapters}
 \tcb{Listings of source code are complicated. The excellent ``\texttt{listing}'' package is not compatible with tagging; therefore, we use a simpler yet versatile ``\texttt{fancyverb}'' package and developed the ``mytlisting'' environment, applicable to both regular chapters and appendices. The strategy consists of two steps. (1) Code the caption with \cmd{myliscap} or \cmd{mylisapcap}, and (2) code the actual listings with ``\texttt{mytlisting}'' environment with their options [fontsize, frame, numbers, xleftmargin] coded with defaults. Follow the code below and in the appendix.}
 
+\pvq
 % Step 1 of 2:   Code the listing caption [before vspace] {caption} [after vspace] {label}
 \mytliscap{Python2 code listing for finding whether a given number is prime.}{lis:21}
 
@@ -458,7 +458,7 @@ All these types of equations have the ``starred'' versions that will not have eq
 
 \tcb{Shown below are the rules that can be followed while working with equations:}
 
-\voh
+\voh% shortcut = \vspace{-0.15in}
 \begingroup
 \singlespacing
 \tagpdfsetup{table/header-rows={1}}% for tagging the header row(s) {1,2}
@@ -524,8 +524,9 @@ The loading and unloading time can be determined using the number of bales gener
 
 The long table using xltabular (\cref{tab:32}) illustrates several functionalities. This non-floating table will start from any location where it is coded (provided enough room for the headers). The \texttt{tagpdfsetup} command is applied as usual for the longtables. 
 
-\vt% shortcut = \vspace{-0.2in}
+\voh% shortcut = \vspace{-0.15in}
 \begingroup
+\sisetup{group-separator = \ }
 \captionsetup[table]{margin={3pt, 0cm}}% check if required 
 
 %\footnotesize% works
@@ -541,14 +542,14 @@ The long table using xltabular (\cref{tab:32}) illustrates several functionaliti
 \tagpdfsetup{table/header-rows={1}}% for tagging the header row(s) {1,2}
 \begin{xltabular}{\textwidth}{ Y ZZ A }
 % 1 of 4
-    \caption{A complete longtable using xltabular---non-floating table. Had we used a combined table with xltabular - second sentence. The first sentence is repeated on subsequent pages.} \label{tab:32} \vo \\% vspace issued
+    \caption{A complete longtable using xltabular---non-floating table. Had we used a combined table with xltabular - second sentence. The first sentence is repeated on subsequent pages.} \label{tab:32} \voq \\% vspace issued
     \toprule
     \textbf{One (r)} & \textbf{Two (c)} & \textbf{Three (c)} & \textbf{Four (l)} \\
     \midrule
     \endfirsthead    
 % 2 of 4
     \multicolumn{4}{@{}l @{}}%
-    {\textbf{\tablename\ \thetable{}.} A complete longtable using xltabular---non-floating table (continued)} \\
+    {\textbf{\tablename\ \thetable{}.} A complete longtable using xltabular---non-floating table (continued)} \pvq \\
     \toprule
     \textbf{One (r)} & \textbf{Two (c)} & \textbf{Three (c)} & \textbf{Four (l)} \\
     \midrule
@@ -563,30 +564,29 @@ The long table using xltabular (\cref{tab:32}) illustrates several functionaliti
     \endlastfoot
     
 % Table data 
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
     \cmidrule(lr){2-3}
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
     \cmidrule(lr){2-4}
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
     \cmidrule(lr){1-3}
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
 \midrule
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
-    Item: & 123456789 & 0.7891011 & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
+    Item: & \num{123456789} & \num{0.7891011} & Some text that wraps to go to the next line and go on \ldots  \\
  \end{xltabular}
 \endgroup
 
@@ -618,6 +618,7 @@ The long table using xltabular (\cref{tab:32}) illustrates several functionaliti
 \section{Appendix A - Section With Figure}
 \kant[9]
 
+\vq
 \mytfigap{h!}{0.45}{example-image-golden}{A golden ratio rectangle image from the \texttt{mwe} package.}{A gray rectangle drawn with the golden ratio.}{fig:a1}% all default options	
 
 \repText[58]
@@ -627,13 +628,11 @@ The long table using xltabular (\cref{tab:32}) illustrates several functionaliti
 \section{Appendix A - Section With Non-floating xltabular Table}
 \tcb{A complete full-width table utilizing the tagging compatible ``xltabular'' package is shown below (table.~\ref{tab:a1}). It is also known that appendix tables are exclusive and should be coded using the ``\texttt{appendixtable}'' environment (as shown below)}.
 
-\vo
+\pvh\pvq% two shortcuts = \vspace{0.75in}
 \begin{appendixtable}[h]
 \caption{A complete full-width xltabular example --- Courtesy MMS.} \label{tab:a1}
 
-\captionsetup[table]{margin={1.5pt, 0cm}}% check if required 
 \renewcommand{\arraystretch}{0.5}
-\vh
 \tagpdfsetup{table/header-rows={1}}% for tagging the header row(s) {1,2}
 \begin{xltabular}{\textwidth}{
 >{\hsize=0.5\hsize\RaggedRight}X           |
@@ -659,20 +658,22 @@ Note: In many cases, the word ``Note'' is not required. Again, the vertical line
 \end{xltabular}
 \end{appendixtable}
 
-\vrh
+\voh
 \tcb{For other types of tables and figures, such as landscape tables, long tables, landscape long tables, landscape figures, subfigures, subfigures spanning multiple pages, and multiple figures in landscape, see NDSU-Thesis-Extended code and output.} 
 
 
 %------------------------------------------------------
 \subsection{Appendix A - Subsubsection}
-\repText[218]
+\repText[228]
 
 
 %------------------------------------------------------
 \section{Appendix A - Subsection With Listing}
 \tcb{See Listing~\ref{lis:21} preamble for information.} \repText[68]
 
+
 % Step 1 of 2:    Code the listing appendix caption [before vspace] {caption} [after vspace] {label}
+\vspace{-0.085in}% custom vspace 
 \mytliscapap{Java code listing for finding all prime numbers from 1 to 100.}{lisa:1}
 
 % Step 2 of 2:    Code the listing using simpler mytlisting environment
@@ -722,14 +723,14 @@ public class PrimeFinder {
 \section{Appendix B - Section With Figure}
 \repText[38]
 
-\mytfigap[0.15in]{h!}{0.8}{UTBM-CIAD}[0pt]{A stock picture from the TeXLive 2025 texmf-dist distribution from UTBM-CIAD report. Can be directly used `utbmciadreport-ciad-frontbackground' for the file name if server links are working.}[0pt]{A stock image from the TeXLive 2025 texmf-dist distribution from UTBM-CIAD showing a human and robotic hand meeting.}{fig:b1}
+\mytfigap{h!}{0.8}{UTBM-CIAD}[0pt]{A stock picture from the TeXLive 2025 texmf-dist distribution from UTBM-CIAD report. Can be directly used `utbmciadreport-ciad-frontbackground' for the file name if server links are working.}{A stock image from the TeXLive 2025 texmf-dist distribution from UTBM-CIAD showing a human and robotic hand meeting.}{fig:b1}
 
 %------------------------------------------------------
 \mysectop
 \section{Appendix B - Section With Table}
 \tcb{Now coding another appendix table (table.~\ref{tab:b1}) that automatically spans the entire width using xltabular nested in appendixtable.}
 
-\voh
+\pvh\pvq
 \begin{appendixtable}[h]
 \centering
 \caption{Squares and cubes in named appendix table using \texttt{siunitx} and \label{tab:b1}
@@ -745,15 +746,16 @@ Number 	& Square        		& Cubes          		& Fourth power\\
 333 	   	& \num{110889}          & \num{36926037}	& \num{12296370321}\\
 \bottomrule
 \end{xltabular}
-\vr% shortcut = \vspace{-0.3in}
 \end{appendixtable}
  
+ 
 %------------------------------------------------------
+\voh
 \subsection{Appendix B - Subsection with Scheme}
 \repInText[my repeated sample filler text][4]. An appendix scheme is shown in Scheme~\ref{sch:b1}.
 
-% Using only one optional argument - non-ambiguous optional argument.
-\mytschap[0.025in]{h!}{0.35}{LampFlowchart}{Flowchart of controls of light bulb---A scheme---using myschst command.}[-0.15in]{A flow diagram showing the steps of troubleshooting a lamp not working.}{sch:b1}
+% Using only the first optional argument - setting the gap between preceding text and the figure 
+\mytschap[0.2in]{h!}{0.35}{LampFlowchart}{Flowchart of controls of light bulb---A scheme---using myschst command.}{A flow diagram showing the steps of troubleshooting a lamp not working.}{sch:b1}
 
 \repInText[my repeated sample filler text][4]
 
